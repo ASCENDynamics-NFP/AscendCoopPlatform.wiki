@@ -55,7 +55,8 @@ Subcollection `members`:
 {
   id: 'user-id',
   name: 'user-name',
-  joinedAt: 'timestamp'
+  joinedAt: 'timestamp',
+  role: 'admin'
 }
 ```
 
