@@ -27,3 +27,8 @@ We provide various networking resources to optimize the way that NGOs collaborat
 We're creating a platform that allows for networking and collaboration between NGOs, customers, and entrepreneurs, designed to transform the way these entities connect and work together.
 
 We're excited to embark on this journey with you! Your contributions and ideas are valuable to us. Together, we can create something extraordinary.
+
+## Communication
+
+* [ASCENDynamics NFP Slack](https://join.slack.com/t/ascendynamicsnfp/shared_invite/zt-1vkqh53sw-BchYV8NmOhOOkRIp8~L~xw)
+* [GitHub Discussions](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/discussions)
