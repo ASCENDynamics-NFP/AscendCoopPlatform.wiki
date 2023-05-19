@@ -1,4 +1,4 @@
-# Welcome to the AscendCoopPlatform Project
+# Welcome to the Ascend Co-op Platform Project
 
 Welcome to the AscendCoopPlatform project, an open-source initiative aimed at revolutionizing the way non-profit organizations and cooperatives work and interact. This project is a labor of love by the team at ASCENDynamics, a non-profit organization with a mission to make a positive difference in society. We're thrilled to have you here!
 
@@ -32,3 +32,4 @@ We're excited to embark on this journey with you! Your contributions and ideas a
 
 * [ASCENDynamics NFP Slack](https://join.slack.com/t/ascendynamicsnfp/shared_invite/zt-1vkqh53sw-BchYV8NmOhOOkRIp8~L~xw)
 * [GitHub Discussions](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/discussions)
+* [Latest Development Environment Version](https://ascendcoopplatform-dev.web.app)
