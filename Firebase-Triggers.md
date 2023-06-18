@@ -1,4 +1,4 @@
-# Identifying Areas for Firebase Triggers in Our Application
+# Identifying Areas for Firebase Triggers
 When working with Firebase in our application, Cloud Functions provide a powerful way to automate certain actions based on events occurring within our database. They're especially helpful for creating, updating, and deleting data. This guide will provide you with a process to identify areas in our application where we can use Firebase triggers effectively. 
 
 ## Step 1: Understand the Scope of Our Application
@@ -24,7 +24,8 @@ Once you've gone through all the steps and identified areas for triggers, make s
 
 Remember, triggers can be extremely helpful, but should be used judiciously. Each trigger adds to the complexity of the system and might have cost implications, so make sure every identified trigger provides sufficient value to the application.
 
-# Implementing Firebase Triggers in Our Application: A Step-by-Step Guide
+
+# Implementing Firebase Triggers: A Step-by-Step Guide
 
 Firebase Triggers are an extremely useful toolset for automating tasks and responding to events in Firebase applications. This guide will walk you through the steps of setting up Firebase Cloud Functions, writing trigger functions, and deploying them, all in TypeScript.
 
