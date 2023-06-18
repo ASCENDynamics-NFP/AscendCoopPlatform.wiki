@@ -25,6 +25,7 @@ Once you've gone through all the steps and identified areas for triggers, make s
 
 Remember, triggers can be extremely helpful, but should be used judiciously. Each trigger adds to the complexity of the system and might have cost implications, so make sure every identified trigger provides sufficient value to the application.
 
+***
 
 # Implementing Firebase Triggers: A Step-by-Step Guide
 
@@ -84,6 +85,7 @@ Replace `'collection/{docId}'` with the path to the documents you want the trigg
 ## Step 4: Deploying Functions to Firebase
 Once you've written your functions, you can deploy them to Firebase by running `firebase deploy --only functions` in your terminal. This deploys all the functions in `functions/src/index.ts` to Firebase Cloud Functions, where they'll automatically run in response to the specified events.
 
+***
 
 # Best Practices for Using Firebase Triggers
 
