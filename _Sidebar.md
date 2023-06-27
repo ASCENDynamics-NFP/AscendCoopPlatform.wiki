@@ -8,8 +8,8 @@
 
 ## Backend - Database Schemas
 - [Standard Document Fields](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firestore:-Standard-Document-Fields)
-- [Friend Request Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Friend-Request-Schema)
 - [Group Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Group-Schema)
+- [Request Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Request-Schema)
 - [User Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/User-Schema)
 
 ## Frontend
