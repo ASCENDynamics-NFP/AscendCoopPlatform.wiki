@@ -8,10 +8,13 @@
 
 ## Backend - Database Schemas
 - [Standard Document Fields](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firestore:-Standard-Document-Fields)
+- [Friend Request Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Friend-Request-Schema)
+- [Group Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Group-Schema)
+- [User Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/User-Schema)
 
 ## Frontend
 - [Angular Components](link-to-page)
 - [State Management](link-to-page)
 
 ## Example Section
-- [Example Page Name](link-to-page)
+- [Name](link)
