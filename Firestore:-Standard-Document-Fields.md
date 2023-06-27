@@ -1,4 +1,4 @@
-## Standard Document Fields
+# Standard Document Fields
 
 For each document in every collection and subcollection, we use a set of standard fields to track the document's lifecycle. These fields are:
 
