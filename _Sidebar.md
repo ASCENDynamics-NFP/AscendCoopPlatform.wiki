@@ -16,7 +16,7 @@
 - [Angular Components](link-to-page)
 - [State Management](link-to-page)
 
-## Example Section
+# Example Section
 - [Name](link)
 
 - [Home](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki)
