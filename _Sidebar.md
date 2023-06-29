@@ -1,6 +1,9 @@
 ## ASCENDynamics Cooperative Platform
 - [Home](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki)
 
+## Project Structure
+- [Sample Folder and File Structure](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Sample-Folder-and-File-Structure)
+
 ## Firebase Backend
 - [Functions: Identification, Implementation & Best Practices](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Functions:-Identification,-Implementation-&-Best-Practices)
 - [Triggers: Identification, Implementation & Best Practices](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Triggers:-Identification,-Implementation-&-Best-Practices)
