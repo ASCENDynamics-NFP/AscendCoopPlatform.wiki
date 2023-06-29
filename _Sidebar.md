@@ -4,6 +4,9 @@
 ## Project Structure
 - [Folder and File Structure](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Folder-and-File-Structure)
 
+## Packages and Implementation
+- [Translation](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Translation)
+
 ## Firebase Backend
 - [Functions: Identification, Implementation & Best Practices](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Functions:-Identification,-Implementation-&-Best-Practices)
 - [Triggers: Identification, Implementation & Best Practices](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Triggers:-Identification,-Implementation-&-Best-Practices)
