@@ -66,6 +66,23 @@ async someOperation() {
 }
 ```
 
+#### Structure of the Firebase `error` object
+
+A Firebase `error` object typically has two properties:
+
+1. `code`: A string that serves as an error identifier. Firebase's documentation provides a full list of possible [error codes](https://firebase.google.com/docs/auth/admin/errors).
+
+2. `message`: A string that provides a human-readable description of the error. While the `code` can be used for handling specific types of errors programmatically, the `message` can be used for displaying error information to the user or for logging.
+
+Here is an example of what a Firebase `error` object may look like:
+
+```javascript
+{
+  code: "auth/invalid-email",
+  message: "The email address is badly formatted."
+}
+```
+
 ### Success State
 
 When the operation finishes successfully, we need to inform our users about it. This is where `SuccessHandlerService` comes in. Here's how you can use it:
@@ -92,3 +109,8 @@ async someOperation() {
 Handling loading, error, and success states in your Angular services helps create a better user experience and makes your code easier to debug. By using a combination of Ionic's `LoadingController`, and custom `ErrorHandlerService` and `SuccessHandlerService`, you can handle these states effectively.
 
 --- 
+
+
+
+
+
