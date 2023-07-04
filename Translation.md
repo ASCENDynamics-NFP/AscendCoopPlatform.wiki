@@ -73,6 +73,60 @@ With the ngx-translate core module now imported into your components, you can in
 
 Create translation files for each language you plan to support in your application. These files should be in the `assets/i18n/` directory and named with the pattern `lang.json` where `lang` is the language code (e.g., `en.json`, `fr.json`).
 
+```json
+// en.json
+{
+  "Login": "Login",
+  "Sign Up": "Sign Up",
+  "Group List": "Group List",
+  "menu": { // menu component
+    "title": "ASCENDynamics NFP"
+  },
+  "user": { // user modules
+    "login": { // login page in user module
+      "title": "Login",
+      "email_label": "Email:",
+      "email_error": "Please insert your email"
+    },
+    "signup": { // signup page in user module
+      "title": "Sign Up",
+      "email_label": "Email:",
+      "email_error": "Please insert your email"
+    },
+   "profile": {}
+   // etc...
+  },
+  "group": {}
+}
+```
+
+```json
+// fr.json
+{
+  "Login": "Connexion",
+  "Sign Up": "Inscription",
+  "Group List": "Liste de groupes",
+  "menu": { // menu component
+    "title": "ASCENDynamics NFP"
+  },
+  "user": { // user modules
+    "login": { // login page in user module
+      "title": "Connexion",
+      "email_label": "Email:",
+      "email_error": "Veuillez insérer votre email"
+    },
+    "signup": { // signup page in user module
+      "title": "Inscription",
+      "email_label": "Email:",
+      "email_error": "Veuillez insérer votre email"
+    },
+   "profile": {}
+   // etc...
+  },
+  "group": {}
+}
+```
+
 ## Step 6: Updating your html
 
 Add `translate` to your html tags.  `<ion-label translate>user.success_message</ion-label>`
