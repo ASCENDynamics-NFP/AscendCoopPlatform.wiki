@@ -132,3 +132,50 @@ Create translation files for each language you plan to support in your applicati
 Add `translate` to your html tags.  `<ion-label translate>user.success_message</ion-label>`
 
 That's it! You've successfully added ngx-translate to your Ionic app! Now, you can start using it to provide translations for different languages.
+
+## Step 7: Updating your TypeScript class variables
+
+Import the TranslateService to translate text before displaying it into the UI.  Use `this.translate.onLangChange.subscribe();` to monitor for language changes and update the values.
+
+```typescript
+import {TranslateService, LangChangeEvent} from "@ngx-translate/core";
+
+export class MenuComponent {
+  public guestPages: any = {user: [], group: []};
+
+  constructor(
+    private translate: TranslateService,
+  ) {
+    this.translateGuestItems();
+
+    this.translate.onLangChange.subscribe((event: LangChangeEvent) => {
+      // Do something with the updated translations
+        this.translateGuestItems();
+    });
+  }
+
+  translateGuestItems() {
+    const userItems = [
+      {title: "Login", url: "user-login", icon: "mail"},
+      {title: "Signup", url: "user-signup", icon: "paper-plane"},
+    ];
+    const groupItems = [
+      {title: "Group List", url: "group-list", icon: "warning"},
+      {title: "Group Profile", url: "group-profile", icon: "warning"},
+      {title: "Group Detail", url: "group-detail", icon: "heart"},
+      {title: "Group Members", url: "group-members", icon: "warning"},
+    ];
+
+    this.guestPages = {
+      user: userItems.map((item) => ({
+        ...item,
+        title: this.translate.instant(item.title),
+      })),
+      group: groupItems.map((item) => ({
+        ...item,
+        title: this.translate.instant(item.title),
+      })),
+    };
+  }
+}
+```
