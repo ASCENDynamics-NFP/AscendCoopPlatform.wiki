@@ -19,7 +19,7 @@
 - [User Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/User-Schema)
 
 ## Frontend
-- [Angular Components](link-to-page)
+- [Handling Loading, Error, and Success States in Angular Services](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Handling-Loading,-Error,-and-Success-States-in-Angular-Services)
 - [State Management](link-to-page)
 
 # Example Section
