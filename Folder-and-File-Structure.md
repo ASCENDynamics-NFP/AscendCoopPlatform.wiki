@@ -16,6 +16,9 @@ Sample folder and file structure for an Ionic project for a social networking we
         /interceptors
           http.interceptor.ts
           ...
+        /utils
+          firebase.util.ts
+          ...
       /modules
         /home
           /pages
