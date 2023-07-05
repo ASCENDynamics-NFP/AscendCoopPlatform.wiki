@@ -35,7 +35,7 @@ Within our application we'll use `firebase.util.ts` utility methods `prepareData
 
 We should import these methods within our database integration classes such as `UsersService`, `GroupsService`, etc.
 
-```
+```typescript
 // firebase.util.ts
 import {Timestamp} from "@angular/fire/firestore";
 
