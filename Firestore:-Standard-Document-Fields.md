@@ -29,6 +29,41 @@ The updated structure for the document would look like this:
 }
 ```
 
+## Standardizing Standard Fields Across All Data Records
+
+Within our application we'll use `firebase.util.ts` utility methods `prepareDataForCreate(data, userId)` and `prepareDataForUpdate(data, userId)`.  By using these methods, we'll make our updates within the application before we hit Firebase's backend.  Using this utility will help us avoid costs inflicted by using backend server resources by avoiding the use of Functions and Triggers.
+
+We should import these methods within our database integration classes such as `UsersService`, `GroupsService`, etc.
+
+```
+// firebase.util.ts
+import {Timestamp} from "@angular/fire/firestore";
+
+// Preparing data before creating a new document in Firestore
+export function prepareDataForCreate(data: any, userId: string | undefined) {
+  if(!userId) throw new Error("User must have a uid");
+  const timestamp = Timestamp.now();
+  return {
+    ...data,
+    createdBy: userId,
+    createdDate: timestamp,
+    lastModifiedBy: userId,
+    lastModifiedDate: timestamp,
+  };
+}
+
+// Preparing data before updating an existing document in Firestore
+export function prepareDataForUpdate(data: any, userId: string | undefined) {
+  if(!userId) throw new Error("User must have a uid");
+  const timestamp = Timestamp.now();
+  return {
+    ...data,
+    lastModifiedBy: userId,
+    lastModifiedDate: timestamp,
+  };
+}
+```
+
 ---
 
 Remember that the inclusion of these fields depends on the requirements of your application. It's not necessary to include them if they don't serve a purpose for your users or your application's functionality. However, they can be very useful for auditing purposes and to track the lifecycle of each document.
