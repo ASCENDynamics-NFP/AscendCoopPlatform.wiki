@@ -20,36 +20,39 @@ Sample folder and file structure for an Ionic project for a social networking we
           firebase.util.ts
           ...
       /modules
-        /home
+        /user
           /pages
-            home.page.ts
-            home.page.html
-            home.page.scss
-            home.page.spec.ts
+            /signin
+              signin.page.ts
+              signin.page.html
+              signin.page.scss
+              signin.page.spec.ts
+              /components
+                form.component.ts
+                ...
+            /profile
+              profile.page.ts
+              profile.page.html
+              profile.page.scss
+              profile.page.spec.ts
+            /edit-profile
+              edit-profile.page.ts
+              edit-profile.page.html
+              edit-profile.page.scss
+              edit-profile.page.spec.ts
           /components
             header.component.ts
             header.component.html
             header.component.scss
             header.component.spec.ts
             ...
-        /profile
-          /pages
-            profile.page.ts
-            profile.page.html
-            profile.page.scss
-            profile.page.spec.ts
-          /components
-            profile-info.component.ts
-            profile-info.component.html
-            profile-info.component.scss
-            profile-info.component.spec.ts
-            ...
         /group
           /pages
-            group.page.ts
-            group.page.html
-            group.page.scss
-            group.page.spec.ts
+            /group
+              group.page.ts
+              group.page.html
+              group.page.scss
+              group.page.spec.ts
           /components
             group-info.component.ts
             group-info.component.html
