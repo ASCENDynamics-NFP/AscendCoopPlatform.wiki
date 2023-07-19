@@ -9,7 +9,7 @@ relationships: {
   relationshipId1: {
     userId: 'userId1',
     relatedUserId: 'userId2',
-    type: 'friend', // or 'group'
+    type: 'friend', // or 'group', 'member'
     userRelationship: 'mother', // or 'father', 'son', 'daughter', etc. (for user-user relationships)
     groupId: 'groupId1', // (for user-group relationships)
     membershipRole: 'role1', // (for user-group relationships)
