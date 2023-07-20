@@ -1,3 +1,59 @@
+# Relationship Collection
+
+The relationship collection is a central part of our database. It keeps track of various types of relationships between users and groups in our system. 
+
+## Document Structure
+
+Each document in the relationship collection represents a relationship between two entities, which can be two users, two groups, or a user and a group. Each document is structured as follows:
+
+```typescript
+{
+  'id': 'relation-request-id',
+  'senderId': 'user-id or group-id',  // The entity who initiated the relationship
+  'receiverId': 'user-id or group-id', // The entity the relationship is directed to
+  'type': 'friend', 'member', 'group-group', // The type of relationship
+  'status': 'pending', 'accepted', 'rejected', // The status of the relationship request (only relevant for 'friend' and 'member' types)
+  'senderRelationship': 'mother', 'sibling', 'parent', 'child', 'external', // Relationship of the sender to the receiver (for user-user or group-group relationships)
+  'receiverRelationship': 'daughter', 'sibling', 'parent', 'child', 'external', // Relationship of the receiver to the sender (for user-user or group-group relationships)
+  'membershipRole': 'role1', // (for user-group relationships)
+  'senderName': 'Bob', // for sender or user-group relationship
+  'receiverName': 'Feed America', // for receiver or user-group relationship
+  'senderImage': 'url', // for sender or user-group relationship
+  'receiverImage': 'url', // for receiver or user-group relationship
+}
+```
+
+## Fields 
+
+Let's go over what each of these fields means:
+
+- `id`: This is the unique identifier for each relationship document.
+- `senderId`: The ID of the entity (user or group) that initiated the relationship.
+- `receiverId`: The ID of the entity (user or group) that the relationship is directed to.
+- `type`: This field describes the type of relationship. It can be one of the following:
+  - `'friend'`: for friendships between two users
+  - `'member'`: for membership relationships between a user and a group
+  - `'group-group'`: for relationships between two groups
+- `status`: This field indicates the status of the relationship. It is especially important for 'friend' and 'member' types. It can be one of the following:
+  - `'pending'`: for relationships that have been initiated but not yet accepted or rejected
+  - `'accepted'`: for relationships that have been accepted by the receiver
+  - `'rejected'`: for relationships that have been rejected by the receiver
+- `senderRelationship`: This is the relationship of the sender to the receiver. This can be used for both user-user and group-group relationships.
+- `receiverRelationship`: This is the relationship of the receiver to the sender. This can also be used for both user-user and group-group relationships.
+- `membershipRole`: This field is specifically for user-group relationships, and it indicates the role of the user within the group.
+- `senderName`: The name of the sender entity. Useful for displaying relationship information.
+- `receiverName`: The name of the receiver entity. Also useful for displaying relationship information.
+- `senderImage`: A URL for the sender's profile image.
+- `receiverImage`: A URL for the receiver's profile image.
+
+The relationship collection provides a flexible system for managing relationships in our app. By using this collection, we can easily manage, query, and update relationships between users and groups.
+
+
+***
+DEPRECIATING THE BELOW
+***
+
+
 The Firestore `relationships` collection is used to manage various types of relationships between users, groups, and organizations in our application. This guide provides a detailed overview of its structure and usage.
 
 ## Collection Structure
