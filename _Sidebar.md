@@ -8,8 +8,10 @@
 - [Translation](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Translation)
 
 ## Firebase Backend
-- [Functions: Identification, Implementation & Best Practices](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Functions:-Identification,-Implementation-&-Best-Practices)
-- [Triggers: Identification, Implementation & Best Practices](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Triggers:-Identification,-Implementation-&-Best-Practices)
+- [Trigger Functions: Functionality, Feature, Event Type](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Trigger-Functions:-Functionality,-Feature,-Event-Type)
+  - [Functions: Identification, Implementation & Best Practices](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Functions:-Identification,-Implementation-&-Best-Practices)
+  - [Triggers: Identification, Implementation & Best Practices](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Triggers:-Identification,-Implementation-&-Best-Practices)
+
 - [Database Security Rules: Identification, Implementation & Best Practices](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firestore-Database-Security-Rules:-Identification,-Implementation-&-Best-Practices)
 
 ## Backend - Database Schemas
