@@ -9,6 +9,7 @@
 
 ## Firebase Backend
 - [Helper Classes](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Helper-Classes)
+  - [Feature Specific Helper Classes](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Helper-Classes#feature-specific-helper-classes-in-firebase-cloud-functions)
 - [Trigger Functions: Functionality, Feature, Event Type](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Trigger-Functions:-Functionality,-Feature,-Event-Type)
   - [Functions: Identification, Implementation & Best Practices](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Functions:-Identification,-Implementation-&-Best-Practices)
   - [Triggers: Identification, Implementation & Best Practices](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Triggers:-Identification,-Implementation-&-Best-Practices)
