@@ -13,27 +13,37 @@ Here is an example of how the structure would look:
 ```
 /functions
   /auth
-    /feature1
-      /onCreate
-        index.js
-      /onDelete
-        index.js
-    /feature2
-      /onCreate
-        index.js
-      /onDelete
-        index.js
+    /user
+       /triggers
+         /onCreate
+           index.ts
+         /onDelete
+           index.ts
   /database
-    /feature1
-      /onWrite
-        index.js
-      /onUpdate
-        index.js
-    /feature2
-      /onWrite
-        index.js
-      /onUpdate
-        index.js
+    /groups
+      /triggers
+        /onCreate
+          index.ts
+        /onUpdate
+          index.ts
+        /onDelete
+          index.ts
+    /relationships
+      /triggers
+        /onCreate
+          index.ts
+        /onUpdate
+          index.ts
+        /onDelete
+          index.ts
+    /users
+      /triggers
+        /onCreate
+          index.ts
+        /onUpdate
+          index.ts
+        /onDelete
+          index.ts
 ```
 
 Now, let's walk through how we could create a function for each category using Node.js:
