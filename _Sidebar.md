@@ -20,7 +20,6 @@
 - [Standard Document Fields](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firestore:-Standard-Document-Fields)
 - [Group Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Group-Schema)
 - [Relationships Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Relationships-Schema)
-- [Request Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Request-Schema)
 - [User Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/User-Schema)
 
 ## Frontend
