@@ -22,5 +22,8 @@
 - [Relationships Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Relationships-Schema)
 - [User Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/User-Schema)
 
+## Backend - Security Rules
+- [Firebase Cloud Storage](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Cloud-Storage-Security-Rules)
+
 ## Frontend
 - [Handling Loading, Error, and Success States in Angular Services](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Handling-Loading,-Error,-and-Success-States-in-Angular-Services)
