@@ -81,7 +81,20 @@ service cloud.firestore {
 
 ### Rules Breakdown
 
-#### 1. AppUser Rules
+#### AppFeedback Rules
+
+Path: `/feedback/{userId}`
+
+- **Create:** 
+  - Users can only create feedback for themselves.
+
+- **Read/Write:** 
+  - Any authenticated user can read and write feedback. However, consider limiting writes to only the owner of the feedback or specific roles.
+
+- **Delete:** 
+  - Deletion of feedback is currently disabled.
+
+#### AppUser Rules
 
 Path: `/users/{userId}`
 
@@ -93,7 +106,7 @@ Path: `/users/{userId}`
 - **Write:** 
   - Only the user can write to their own data.
 
-#### 2. AppGroup Rules
+#### AppGroup Rules
 
 Path: `/groups/{groupId}`
 
@@ -106,7 +119,7 @@ Path: `/groups/{groupId}`
 - **Create:** 
   - Any authenticated user can create a group.
 
-#### 3. AppRelationship Rules
+#### AppRelationship Rules
 
 Path: `/relationships/{relationshipId}`
 
