@@ -15,7 +15,7 @@ service cloud.firestore {
       }
 
       allow create: if isUser();
-      allow read, write: if request.auth.uid != null; // Only the user can write to their own data
+      allow read, write: if request.auth.uid != null; // Only authenticated users can read and write to this doc
       allow delete: if false;
     }
     
