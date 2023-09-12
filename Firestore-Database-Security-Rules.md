@@ -8,22 +8,15 @@ This document provides an overview of the security rules implemented for our Fir
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // Rules for AppUser
-    match /users/{userId} {
+    // Rules for AppFeedback
+    match /feedback/{userId} {
       function isUser() {
         return request.auth.uid == userId;
       }
 
-      function isFriend() {
-        return request.auth.uid in resource.data.friends;
-      }
-
-      allow read: if (isUser() // User can always read their own data
-      								|| (resource.data.privacySetting == 'public')
-      								|| (resource.data.privacySetting == 'friends-only' && isFriend()));
-                  
-      allow write: if isUser(); // Only the user can write to their own data
+      allow create: if isUser();
+      allow read, write: if request.auth.uid != null; // Only the user can write to their own data
+      allow delete: if false;
     }
     
     // Rules for AppGroup
@@ -64,6 +57,23 @@ service cloud.firestore {
       allow create: if request.auth.uid != null;
       allow update: if isSender() || isReceiver();
       allow delete: if isSender() || isReceiver();
+    }
+    
+    // Rules for AppUser
+    match /users/{userId} {
+      function isUser() {
+        return request.auth.uid == userId;
+      }
+
+      function isFriend() {
+        return request.auth.uid in resource.data.friends;
+      }
+
+      allow read: if (isUser() // User can always read their own data
+      								|| (resource.data.privacySetting == 'public')
+      								|| (resource.data.privacySetting == 'friends-only' && isFriend()));
+                  
+      allow write: if isUser(); // Only the user can write to their own data
     }
   }
 }
