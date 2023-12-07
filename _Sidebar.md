@@ -28,3 +28,8 @@
 
 ## Frontend
 - [Handling Loading, Error, and Success States in Angular Services](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Handling-Loading,-Error,-and-Success-States-in-Angular-Services)
+
+## Platform Documents
+- [Privacy Policy]()
+- [Terms of Use](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Terms-of-Use-%E2%80%90-ASCENDynamics-NFP-Collaborative-Nonprofit-Network-(CNN))
+- [Privacy Policy]()
