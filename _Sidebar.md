@@ -18,7 +18,7 @@
 
 ## Backend - Database Schemas
 - [Standard Document Fields](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firestore:-Standard-Document-Fields)
-- [Account, RelatedAccount Schemas](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/accounts-Collection-and-Sub%E2%80%90Collections)
+- [Account, RelatedAccount Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/accounts-Collection-and-Sub%E2%80%90Collections)
 - [Group Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Group-Schema)
 - [Relationships Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Relationships-Schema)
 - [User Schema](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/User-Schema)
