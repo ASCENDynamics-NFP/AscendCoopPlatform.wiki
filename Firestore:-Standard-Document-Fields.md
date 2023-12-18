@@ -72,6 +72,18 @@ Remember that the inclusion of these fields depends on the requirements of your 
 
 ## Import `BaseDocument` in Other Files
 
+**base-document.ts**
+```typescript
+import { Timestamp } from "firebase/firestore";
+
+export interface BaseDocument {
+  createdAt: Timestamp;
+  createdBy: string;
+  lastModifiedAt: Timestamp;
+  lastModifiedBy: string;
+}
+```
+
 In any other TypeScript file where you want to use the `BaseDocument` interface, you can import it. For instance:
 
 **account.ts**
