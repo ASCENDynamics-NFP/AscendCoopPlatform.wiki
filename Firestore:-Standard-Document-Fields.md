@@ -69,3 +69,33 @@ export function prepareDataForUpdate(data: any, userId: string | undefined) {
 Remember that the inclusion of these fields depends on the requirements of your application. It's not necessary to include them if they don't serve a purpose for your users or your application's functionality. However, they can be very useful for auditing purposes and to track the lifecycle of each document.
 
 ---
+
+## Import `BaseDocument` in Other Files
+
+In any other TypeScript file where you want to use the `BaseDocument` interface, you can import it. For instance:
+
+**account.ts**
+```typescript
+import { BaseDocument } from './base-document'; // Adjust the path as per your project structure
+
+export type Account = BaseDocument & {
+  id: string;
+  type: "user" | "group";
+  // ... other fields specific to Account
+};
+```
+
+**related-account.ts**
+```typescript
+import { BaseDocument } from './base-document'; // Adjust the path as per your project structure
+
+export type RelatedAccount = BaseDocument & {
+  id: string;
+  // ... other fields specific to RelatedAccount
+};
+```
+
+### Notes:
+
+- Ensure that the import path (`'./base-document'`) correctly points to the location of your `base-document.ts` file. The path may vary depending on your project's folder structure.
+- By importing `BaseDocument` this way, you can extend it in various other types across your application, ensuring consistency in your data model.
