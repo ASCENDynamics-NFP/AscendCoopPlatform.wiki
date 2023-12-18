@@ -84,6 +84,8 @@ Each document in the `relatedAccounts` sub-collection represents a relationship 
   - `type`: Indicates the type of account ('user' or 'group').
   - `status`: The status of the relationship (e.g., 'pending', 'accepted', 'rejected').
   - `relationship`: Additional details about the relationship (e.g., 'friend', 'member', 'admin').
+  - `initiatorId`: Set to the ID of the user sending the friend request.
+  - `targetId`: Set to the ID of the user receiving the friend request.
 
 ```javascript
 {
@@ -94,6 +96,8 @@ Each document in the `relatedAccounts` sub-collection represents a relationship 
   type: 'user' | 'group', // Type of the related account
   status: 'pending' | 'accepted' | 'rejected', // Relationship status
   relationship: string, // Details about the relationship (e.g., 'friend', 'member', 'sibling')
+  initiatorId: string; // ID of the account who initiated the request
+  targetId: string; // ID of the account who received the request
 }
 ```
 
