@@ -68,7 +68,19 @@ Each account document may include a `relatedAccounts` sub-collection to store re
   "userDetails": {...},
   "privacySetting": "public",
   "iconImage": "path/to/jane_icon.png",
-  "heroImage": "path/to/jane_hero.png"
+  "heroImage": "path/to/jane_hero.png",
+  "legalAgreements": {
+    "termsOfUse": {
+      "accepted": "boolean", // Whether the user has accepted the Terms of Use
+      "acceptedVersion": "string", // Version or date of the Terms of Use accepted
+      "acceptedOn": "timestamp" // When the user accepted the Terms of Use
+    },
+    "privacyPolicy": {
+      "accepted": "boolean", // Whether the user has accepted the Privacy Policy
+      "acceptedVersion": "string", // Version or date of the Privacy Policy accepted
+      "acceptedOn": "timestamp" // When the user accepted the Privacy Policy
+    }
+  }
 }
 ```
 
