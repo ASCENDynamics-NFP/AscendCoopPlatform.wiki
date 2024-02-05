@@ -20,7 +20,7 @@ Here is an example of how the structure would look:
          /onDelete
            index.ts
   /database
-    /groups
+    /accounts (collection)
       /triggers
         /onCreate
           index.ts
@@ -28,22 +28,15 @@ Here is an example of how the structure would look:
           index.ts
         /onDelete
           index.ts
-    /relationships
-      /triggers
-        /onCreate
-          index.ts
-        /onUpdate
-          index.ts
-        /onDelete
-          index.ts
-    /users
-      /triggers
-        /onCreate
-          index.ts
-        /onUpdate
-          index.ts
-        /onDelete
-          index.ts
+        /relatedAccounts (sub-collection)
+          /triggers
+           /onCreate
+             index.ts
+           /onUpdate
+             index.ts
+           /onDelete
+             index.ts
+
 ```
 
 Now, let's walk through how we could create a function for each category using Node.js:
