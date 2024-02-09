@@ -1,117 +1,204 @@
-# `accounts` Collection
+# Firestore Data Structure: Account and RelatedAccount Collections
 
-## Overview
-The `accounts` collection in Firestore serves as the primary storage for user and group data. Each document in this collection represents either a user or a group, characterized by a set of common and specific attributes.
+Welcome to the GitHub Wiki page for our Firestore data structure regarding the `Account` and `RelatedAccount` collections. These collections are central to managing user and group accounts, including their contact information, preferences, and legal agreements. This guide outlines the structure and fields of these collections.
 
-## Document Structure
+## Account Collection
+
+The `Account` collection is designed to accommodate both individual users and groups, with fields tailored to each type's needs. Each account document inherits from a `BaseDocument`, ensuring consistency across the database.
+
+### BaseDocument Structure
+
+- **id**: Firestore document ID (string)
+- **createdAt**: Timestamp of document creation (Timestamp)
+- **createdBy**: UserID of the creator (string)
+- **lastModifiedAt**: Timestamp of the last modification (Timestamp)
+- **lastModifiedBy**: UserID of the last modifier (string)
 
 ### Common Fields for All Accounts
-- `id` (`string`): Unique identifier for the account.
-- `type` (`"user" | "group"`): Determines if the account is a user or a group.
-- `name` (`string`): Name of the user or group.
-- `createdAt` (`Timestamp`): The creation date of the account.
-- `createdBy` (`string`): Identifier of the creator of the account.
-- `description` (`string`): A brief description of the user or group.
-- `lastLoginAt` (`Timestamp`): Timestamp of the last login.
-- `lastModifiedAt` (`Timestamp`): Timestamp of the last modification made to the account.
-- `lastModifiedBy` (`string`): Identifier of the user who last modified the account.
-- `address` (`Address`): Address information of the account.
-- `tagline` (`string`): A short tagline or motto.
-- `email` (`string`): Email address associated with the account.
-- `emailVerified` (`boolean`): Indicates whether the email is verified.
-- `phone` (`Phone`): Phone contact information.
-- `language` (`string`): Preferred language of the account.
-- `associations` (`Associations`): Associated accounts and feedback links.
-- `privacySetting` (`"public" | "accepted-users-only" | "accepted-groups-only" | "private"`): Privacy settings of the account.
-- `iconImage` (`string`): URL or path to the icon image of the account.
-- `heroImage` (`string`): URL or path to the hero image of the account.
+
+- **type**: Differentiates between "user" and "group" (string)
+- **name**: Account name or full name (string, required)
+- **tagline**: Brief tagline or description (string, required)
+- **description**: Detailed description or biography (string)
+- **iconImage**: URL to the account's icon or profile picture (string, optional)
+- **heroImage**: URL to the account's hero or cover image (string, optional)
+- **emailVerified**: Indicates if the email has been verified (boolean)
+- **legalAgreements**: Object containing terms of service and privacy policy agreements (LegalAgreements)
+- **contactInformation**: Detailed contact information (ContactInformation)
+- **webLinks**: Array of web links including social media and external resources (WebLink[])
+- **lastLoginAt**: Timestamp of the last login (Timestamp)
 
 ### User-Specific Fields
-- `userDetails` (`UserSpecific`): Additional details specific to user accounts.
-  - `dateOfBirth` (`Timestamp`): Date of birth of the user.
-  - `firstName` (`string`): First name of the user.
-  - `lastName` (`string`): Last name of the user.
-  - `username` (`string`): Username for the user account.
+
+- **userDetails**: Contains personal information like date of birth and hobbies (UserSpecific, optional)
+- **accessibility**: Preferences regarding language and accessibility needs (Accessibility)
+- **professionalInformation**: Work-related information including occupation and skills (ProfessionalInformation, optional)
+- **volunteerPreferences**: Preferences for volunteering activities (VolunteerPreferences, optional)
+- **mutualAidCommunityEngagement**: Information on services offered and needed, and community affiliations (MutualAidCommunityEngagement, optional)
+- **laborRights**: Information related to union membership and labor rights issues (LaborRights, optional)
 
 ### Group-Specific Fields
-- `groupDetails` (`GroupSpecific`): Additional details specific to group accounts.
-  - `admins` (`string[]`): List of user IDs who are admins of the group.
-  - `dateFounded` (`Timestamp`): The founding date of the group.
-  - `supportedLanguages` (`string[]`): Languages supported by the group.
 
-## `relatedAccounts` Sub-collection
-Each account document may include a `relatedAccounts` sub-collection to store relationships with other accounts. This sub-collection contains documents representing the connections and their statuses.
+- **groupDetails**: Contains information specific to groups, like founding date and supported languages (GroupSpecific, optional)
+- **groupCategoriesInterests**: Primary and secondary categories and tags/keywords for the group (GroupCategory, optional)
+- **groupActivitiesEvents**: Information about regular meetings and events (Object, optional)
+- **administrativeSettings**: Administrative settings including group admins and notification preferences (Object, optional)
 
-## Usage and Access
-- Ensure Firebase Security Rules are appropriately configured for data protection and privacy.
-- Synchronize profile changes across `accounts` and `relatedAccounts` for consistency.
+## RelatedAccount Collection
 
-## Example Document
+The `RelatedAccount` collection manages the relationships between accounts, providing a means to connect users and groups in various capacities.
+
+### Structure
+
+- Inherits **BaseDocument** fields
+- **name**: Name of the related user or group (string)
+- **iconImage**: URL to the related account's icon or profile image (string)
+- **tagline**: Brief description or tagline of the related account (string)
+- **type**: Type of the related account, "user" or "group" (string)
+- **status**: Current status of the relationship, e.g., "pending", "accepted" (string)
+- **relationship**: Nature of the relationship, e.g., "friend", "member" (string)
+- **initiatorId**: ID of the account that initiated the relationship (string)
+- **targetId**: ID of the account that received the relationship request (string)
+- **canAccessContactInfo**: Indicates if the related account can access contact information (boolean)
+
+This data structure is pivotal for our application, enabling detailed management of accounts and their interrelations. Through these collections, we can support a wide range of functionalities, from basic contact management to complex group dynamics and permissions.
+
+### User Account Example
+
 ```json
 {
   "id": "user123",
+  "createdAt": "2021-09-01T12:00:00Z",
+  "createdBy": "admin123",
+  "lastModifiedAt": "2021-09-10T15:00:00Z",
+  "lastModifiedBy": "admin123",
   "type": "user",
   "name": "Jane Doe",
-  "createdAt": "...",
-  "createdBy": "admin123",
-  "description": "Enthusiastic volunteer and community member",
-  "lastLoginAt": "...",
-  "lastModifiedAt": "...",
-  "lastModifiedBy": "user321",
-  "address": {...},
-  "tagline": "Making a difference every day",
-  "email": "jane@example.com",
+  "tagline": "Environmentalist & Volunteer",
+  "description": "Passionate about environmental advocacy and community volunteer work.",
+  "iconImage": "https://example.com/path/to/icon.jpg",
+  "heroImage": "https://example.com/path/to/hero.jpg",
   "emailVerified": true,
-  "phone": {...},
-  "language": "en",
-  "associations": {...},
-  "userDetails": {...},
-  "privacySetting": "public",
-  "iconImage": "path/to/jane_icon.png",
-  "heroImage": "path/to/jane_hero.png",
   "legalAgreements": {
-    "termsOfUse": {
-      "accepted": "boolean", // Whether the user has accepted the Terms of Use
-      "acceptedVersion": "string", // Version or date of the Terms of Use accepted
-      "acceptedOn": "timestamp" // When the user accepted the Terms of Use
+    "termsOfService": {
+      "accepted": true,
+      "datetime": "2021-09-01T12:00:00Z",
+      "version": "1.0"
     },
     "privacyPolicy": {
-      "accepted": "boolean", // Whether the user has accepted the Privacy Policy
-      "acceptedVersion": "string", // Version or date of the Privacy Policy accepted
-      "acceptedOn": "timestamp" // When the user accepted the Privacy Policy
+      "accepted": true,
+      "datetime": "2021-09-01T12:00:00Z",
+      "version": "1.0"
     }
-  }
+  },
+  "contactInformation": {
+    "privacy": "public",
+    "emails": [
+      {
+        "name": "Primary",
+        "email": "jane.doe@example.com"
+      }
+    ],
+    "phoneNumbers": [
+      {
+        "countryCode": "+1",
+        "number": "555-1234",
+        "type": "Mobile",
+        "isEmergencyNumber": false
+      }
+    ],
+    "preferredMethodOfContact": "Email"
+  },
+  "accessibility": {
+    "preferredLanguage": "English",
+    "accessibilityNeeds": ["Screen Reader"]
+  },
+  "professionalInformation": {
+    "occupation": "Environmental Scientist",
+    "employerName": "Green Earth Initiative",
+    "skillsAndExpertise": ["Research", "Public Speaking"],
+    "currentJobTitle": "Director of Research",
+    "linkedInProfile": "https://linkedin.com/in/janedoe"
+  },
+  "volunteerPreferences": {
+    "areasOfInterest": ["Environment", "Education"],
+    "availability": "Weekends",
+    "preferredVolunteerRoles": ["Organizer", "Speaker"],
+    "desiredLevelOfCommitment": "Regular"
+  },
+  "webLinks": [
+    {
+      "name": "Personal Blog",
+      "url": "https://janedoeblogs.com",
+      "category": "Personal Website"
+    }
+  ],
+  "lastLoginAt": "2021-09-15T18:30:00Z"
 }
 ```
 
-### Model for `relatedAccounts` Sub-collection
+### Group Account Example
 
-Each document in the `relatedAccounts` sub-collection represents a relationship the user has with another account (either another user or a group). The structure of these documents would be as follows:
-
-- **Document ID**: The unique identifier of the related account (user or group).
-- **Fields**:
-  - `name`: The name of the related account.
-  - `iconImage`: A URL or path to the profile image or icon of the related account.
-  - `tagline`: A short description or tagline associated with the related account.
-  - `type`: Indicates the type of account ('user' or 'group').
-  - `status`: The status of the relationship (e.g., 'pending', 'accepted', 'rejected').
-  - `relationship`: Additional details about the relationship (e.g., 'friend', 'member', 'admin').
-  - `initiatorId`: Set to the ID of the user sending the friend request.
-  - `targetId`: Set to the ID of the user receiving the friend request.
-
-```javascript
+```json
 {
-  id: string, // The ID of the related account
-  name: string, // Name of the related user or group
-  iconImage: string, // URL or path to the icon image
-  tagline: string, // Tagline or short description
-  type: 'user' | 'group', // Type of the related account
-  status: 'pending' | 'accepted' | 'rejected', // Relationship status
-  relationship: string, // Details about the relationship (e.g., 'friend', 'member', 'sibling')
-  initiatorId: string; // ID of the account who initiated the request
-  targetId: string; // ID of the account who received the request
+  "id": "group456",
+  "createdAt": "2021-08-20T10:00:00Z",
+  "createdBy": "user123",
+  "lastModifiedAt": "2021-08-25T16:00:00Z",
+  "lastModifiedBy": "user124",
+  "type": "group",
+  "name": "Green Earth Volunteers",
+  "tagline": "Making a difference, one tree at a time.",
+  "description": "A community group focused on environmental conservation activities.",
+  "iconImage": "https://example.com/path/to/groupicon.jpg",
+  "heroImage": "https://example.com/path/to/grouphero.jpg",
+  "emailVerified": false,
+  "groupDetails": {
+    "admins": ["user123", "user124"],
+    "dateFounded": "2020-06-05T00:00:00Z",
+    "supportedLanguages": ["English", "Spanish"],
+    "groupObjectivesMissionStatement": "To promote environmental conservation through volunteer work."
+  },
+  "contactInformation": {
+    "privacy": "public",
+    "emails": [
+      {
+        "name": "Group Contact",
+        "email": "contact@greenearthvolunteers.org"
+      }
+    ],
+    "phoneNumbers": [
+      {
+        "countryCode": "+1",
+        "number": "555-7890",
+        "type": "Main",
+        "isEmergencyNumber": false
+      }
+    ],
+    "preferredMethodOfContact": "Email"
+  },
+  "groupCategoriesInterests": {
+    "primaryCategory": "Environment",
+    "secondaryCategories": ["Community Service"],
+    "tagsKeywords": ["tree planting", "recycling", "education"]
+  },
+  "administrativeSettings": {
+    "groupAdminsManagers": ["user123"],
+    "notificationPreferences": "Email notifications for new posts, member requests"
+  },
+  "webLinks
+
+": [
+    {
+      "name": "Facebook Page",
+      "url": "https://facebook.com/GreenEarthVolunteers",
+      "category": "Social Media"
+    }
+  ]
 }
 ```
+
+These examples illustrate how you might structure documents within the `Account` collection for both user and group accounts, adhering to the detailed model provided. Each document contains a rich set of information tailored to the specific needs of users and groups, facilitating comprehensive account management and functionality within your application.
 
 ### Example Document in `relatedAccounts` Sub-collection
 
@@ -123,7 +210,8 @@ Each document in the `relatedAccounts` sub-collection represents a relationship 
   "tagline": "Passionate Volunteer",
   "type": "user",
   "status": "accepted",
-  "relationship": "friend"
+  "relationship": "friend",
+  "canAccessContactInfo": true
 }
 ```
 
