@@ -186,9 +186,7 @@ This data structure is pivotal for our application, enabling detailed management
     "groupAdminsManagers": ["user123"],
     "notificationPreferences": "Email notifications for new posts, member requests"
   },
-  "webLinks
-
-": [
+  "webLinks": [
     {
       "name": "Facebook Page",
       "url": "https://facebook.com/GreenEarthVolunteers",
