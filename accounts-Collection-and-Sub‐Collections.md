@@ -22,7 +22,6 @@ The `Account` collection is designed to accommodate both individual users and gr
 - **description**: Detailed description or biography (string)
 - **iconImage**: URL to the account's icon or profile picture (string, optional)
 - **heroImage**: URL to the account's hero or cover image (string, optional)
-- **emailVerified**: Indicates if the email has been verified (boolean)
 - **legalAgreements**: Object containing terms of service and privacy policy agreements (LegalAgreements)
 - **contactInformation**: Detailed contact information (ContactInformation)
 - **webLinks**: Array of web links including social media and external resources (WebLink[])
@@ -78,7 +77,6 @@ This data structure is pivotal for our application, enabling detailed management
   "description": "Passionate about environmental advocacy and community volunteer work.",
   "iconImage": "https://example.com/path/to/icon.jpg",
   "heroImage": "https://example.com/path/to/hero.jpg",
-  "emailVerified": true,
   "legalAgreements": {
     "termsOfService": {
       "accepted": true,
@@ -152,7 +150,6 @@ This data structure is pivotal for our application, enabling detailed management
   "description": "A community group focused on environmental conservation activities.",
   "iconImage": "https://example.com/path/to/groupicon.jpg",
   "heroImage": "https://example.com/path/to/grouphero.jpg",
-  "emailVerified": false,
   "groupDetails": {
     "dateFounded": "2020-06-05T00:00:00Z",
     "supportedLanguages": ["English", "Spanish"],
