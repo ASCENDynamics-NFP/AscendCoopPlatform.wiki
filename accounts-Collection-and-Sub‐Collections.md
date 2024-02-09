@@ -154,7 +154,6 @@ This data structure is pivotal for our application, enabling detailed management
   "heroImage": "https://example.com/path/to/grouphero.jpg",
   "emailVerified": false,
   "groupDetails": {
-    "admins": ["user123", "user124"],
     "dateFounded": "2020-06-05T00:00:00Z",
     "supportedLanguages": ["English", "Spanish"],
     "groupObjectivesMissionStatement": "To promote environmental conservation through volunteer work."
@@ -183,7 +182,7 @@ This data structure is pivotal for our application, enabling detailed management
     "tagsKeywords": ["tree planting", "recycling", "education"]
   },
   "administrativeSettings": {
-    "groupAdminsManagers": ["user123"],
+    "groupAdminsManagers": ["user123", "user124"],
     "notificationPreferences": "Email notifications for new posts, member requests"
   },
   "webLinks": [
