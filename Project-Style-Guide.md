@@ -4,15 +4,20 @@ Welcome to the Project Style Guide! This guide provides an overview of our desig
 
 ## Color Scheme
 
-Our app's color palette is inspired by our logo, creating a vibrant and inviting interface. 
+### Primary Color
+- **Color Name:** Vibrant Orange
+- **Hex:** #E87121
+- **Usage:** This color is used for primary actions, links, and to highlight important elements in the UI.
 
-- **Primary Color:** Vibrant Orange `#E87121`
-  - Usage: Buttons, Links, Active States
-- **Secondary Color:** Light Gray `#E5E5E5`
-  - Usage: Backgrounds, Neutral Components
-- **Accent Colors:** 
-  - Deep Blue `#004D40` (Complementary)
-  - Light Green `#A5D6A7` (Highlight)
+### Secondary Color
+- **Color Name:** Soft Blue
+- **Hex:** #4A90E2
+- **Usage:** This color is used for secondary actions, informational elements, and as a contrasting background.
+
+### Tertiary Color
+- **Color Name:** Muted Green
+- **Hex:** #7ABD91
+- **Usage:** This color is used for tertiary actions, indicators of success, and to complement the primary and secondary colors.
 
 ## Typography
 
