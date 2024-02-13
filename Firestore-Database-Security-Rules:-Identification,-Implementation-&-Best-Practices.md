@@ -31,9 +31,9 @@ Here's how to set this up:
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-      allow create: if request.auth.uid == userId
+    match /accounts/{accountId} {
+      allow read, write: if request.auth != null && request.auth.uid == accountId;
+      allow create: if request.auth.uid == accountId
         && request.resource.data.keys().hasAll(['name'])
         && request.resource.data.name is string
         && request.resource.data.name.size() <= 100;
@@ -43,7 +43,7 @@ service cloud.firestore {
 ```
 In this rule:
 
-- `request.auth.uid == userId` ensures that a user can only read or write to their own document.
+- `request.auth.uid == accountId` ensures that a user can only read or write to their own document.
 - `request.resource.data.keys().hasAll(['name'])` checks if the document has a `name` field.
 - `request.resource.data.name is string` validates that the `name` field is a string.
 - `request.resource.data.name.size() <= 100` ensures the `name` does not exceed 100 characters.
