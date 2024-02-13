@@ -17,10 +17,10 @@ The updated structure for the document would look like this:
 
 ```json
 {
-  id: 'user-id',
+  id: 'uid',
   name: 'user-name',
   email: 'user-email',
-  profilePicture: 'url-to-profile-picture',
+  iconImage: 'url-to-profile-picture',
   bio: 'user-bio',
   createdBy: 'creator-user-id',
   createdDate: 'creation-timestamp',
@@ -31,7 +31,7 @@ The updated structure for the document would look like this:
 
 ## Standardizing Standard Fields Across All Data Records
 
-Within our application we'll use `firebase.util.ts` utility methods `prepareDataForCreate(data, userId)` and `prepareDataForUpdate(data, userId)`.  By using these methods, we'll make our updates within the application before we hit Firebase's backend.  Using this utility will help us avoid costs inflicted by using backend server resources by avoiding the use of Functions and Triggers.
+Within our application we'll use `firebase.util.ts` utility methods `prepareDataForCreate(data, accountId)` and `prepareDataForUpdate(data, accountId)`.  By using these methods, we'll make our updates within the application before we hit Firebase's backend.  Using this utility will help us avoid costs inflicted by using backend server resources by avoiding the use of Functions and Triggers.
 
 We should import these methods within our database integration classes such as `UsersService`, `GroupsService`, etc.
 
@@ -40,25 +40,25 @@ We should import these methods within our database integration classes such as `
 import {Timestamp} from "@angular/fire/firestore";
 
 // Preparing data before creating a new document in Firestore
-export function prepareDataForCreate(data: any, userId: string | undefined) {
-  if(!userId) throw new Error("User must have a uid");
+export function prepareDataForCreate(data: any, accountId: string | undefined) {
+  if(!accountId) throw new Error("User must have a uid");
   const timestamp = Timestamp.now();
   return {
     ...data,
-    createdBy: userId,
+    createdBy: accountId,
     createdDate: timestamp,
-    lastModifiedBy: userId,
+    lastModifiedBy: accountId,
     lastModifiedDate: timestamp,
   };
 }
 
 // Preparing data before updating an existing document in Firestore
-export function prepareDataForUpdate(data: any, userId: string | undefined) {
-  if(!userId) throw new Error("User must have a uid");
+export function prepareDataForUpdate(data: any, accountId: string | undefined) {
+  if(!accountId) throw new Error("User must have a uid");
   const timestamp = Timestamp.now();
   return {
     ...data,
-    lastModifiedBy: userId,
+    lastModifiedBy: accountId,
     lastModifiedDate: timestamp,
   };
 }
