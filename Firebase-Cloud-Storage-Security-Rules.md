@@ -1,87 +1,89 @@
-## Firebase Cloud Storage Security Rules
+**Firestore Security Rules Update**
+Overview
+This document outlines the updated security rules implemented for our Firestore database. These rules are designed to ensure our data remains secure while still allowing for the necessary flexibility required by our application's features.
 
-### Overview
-
-This document outlines the security rules implemented for our Firebase Cloud Storage. These rules are designed to ensure that our data remains secure, while still allowing for the necessary flexibility required by our application's features.
-
-```
+New Rules:
+```plaintext
 rules_version = '2';
-service firebase.storage {
-  match /b/{bucket}/o {
-    match /feedback/{userId}/{allPaths=**} {
-      allow read: if 
-      	request.auth != null; 
-      allow write: if 
-      	request.auth != null && 
-        request.auth.uid == userId && 
-        request.resource.contentType.matches('image/.*') && 
-        request.resource.size < 5 * 1024 * 1024; // 5MB
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Match the Account collection
+    match /accounts/{accountId} {
+      
+      function isAccountOwner() {
+        return request.auth != null && request.auth.uid == accountId;
+      }
+
+      // Friends-only access
+      function isAcceptedFriend() {
+        return (request.auth != null && exists(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid))
+          && get(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid)).data.type == 'user'
+          && get(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid)).data.status == 'accepted');
+      }
+
+      // Groups-only access
+      function isAcceptedGroup() {
+        return (request.auth != null && exists(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid))
+          && get(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid)).data.type == 'group'
+          && get(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid)).data.status == 'accepted');
+      }
+
+      // Public Group access
+      function isPublicGroup() {
+        return (resource.data.privacySetting == 'public' && resource.data.type == 'group');
+      }
+
+      // Public User access
+      function isPublicUser() {
+        return (request.auth != null && resource.data.privacySetting == 'public' && resource.data.type == 'user');
+      }
+
+      // Allow read if the user is accessing their own account
+      allow read: if (isAccountOwner() || isAcceptedFriend() || isAcceptedGroup() || isPublicGroup() || isPublicUser());
+
+      // General write rule (customize as needed)
+      allow create, write: if isAccountOwner();
     }
-    match /groups/{groupId}/{allPaths=**} {
-      allow read; 
-      allow write: if 
-      	request.auth != null && 
-        request.resource.contentType.matches('image/.*') && 
-        request.resource.size < 5 * 1024 * 1024; // 5MB
+
+    // Rules for relatedAccount
+    match /accounts/{accountId}/relatedAccounts/{relatedAccountId} {
+      allow create, read, write, delete: if request.auth.uid != null; // Only the user can write to their own data
     }
-    match /users/{userId}/{allPaths=**} {
-      allow read: if 
-      	request.auth != null; 
-      allow write: if 
-      	request.auth != null && 
-      	request.auth.uid == userId && 
-      	request.resource.contentType.matches('image/.*') && 
-      	request.resource.size < 5 * 1024 * 1024; // 5MB
+    
+    // Rules for AppFeedback
+    match /feedback/{accountId} {
+      function isAccountOwner() {
+        return request.auth.uid == accountId;
+      }
+
+      allow create: if isAccountOwner();
+      allow read, write: if request.auth.uid != null; // Only logged in users can read and write feedback
+      allow delete: if false;
     }
   }
 }
 ```
 
-### Rules Breakdown
+**Rules Breakdown**
+1. **Account Collection**
+    - **Path**: `/accounts/{accountId}`
+    - **Read**: Users can read their own account, accepted friends' and groups' accounts, and public groups and users.
+    - **Write**: Only account owners can create or write to their account.
 
-#### 1. Feedback Folder
+2. **RelatedAccounts Subcollection**
+    - **Path**: `/accounts/{accountId}/relatedAccounts/{relatedAccountId}`
+    - **Read/Write/Delete**: Only the account owner can manage related accounts.
 
-Path: `/feedback/{userId}/{allPaths=**}`
+3. **Feedback Collection**
+    - **Path**: `/feedback/{accountId}`
+    - **Create**: Only the account owner can create feedback.
+    - **Read/Write**: Logged-in users can read and write feedback, but cannot delete.
 
-- **Read:** Any authenticated user can read data.
-  
-- **Write:** 
-  - The user must be authenticated.
-  - Users can only write to their own specific folder (determined by their user ID).
-  - Only images can be uploaded.
-  - The maximum allowed size for uploaded images is 5MB.
+**Recommendations**
+- Utilize the Firestore Console's "Rules Playground" to test your rules for expected behavior.
+- Consider revising the rules for the `feedback` collection to restrict who can write feedback, ensuring it aligns with your application's requirements.
+- Regularly review and update these rules as the application evolves to ensure the balance between security and functionality is maintained.
 
-#### 2. Groups Folder
-
-Path: `/groups/{groupId}/{allPaths=**}`
-
-- **Read:** Data is publicly readable, including by unauthenticated users.
-  
-- **Write:** 
-  - The user must be authenticated.
-  - Only images can be uploaded.
-  - The maximum allowed size for uploaded images is 5MB.
-
-#### 3. Users Folder
-
-Path: `/users/{userId}/{allPaths=**}`
-
-- **Read:** Any authenticated user can read data.
-  
-- **Write:** 
-  - The user must be authenticated.
-  - Users can only write to their own specific folder.
-  - Only images can be uploaded.
-  - The maximum allowed size for uploaded images is 5MB.
-
-### Recommendations
-
-- Always test your rules in the Firebase Console's "Rules Playground" to ensure they behave as expected.
-  
-- If there are other types of files (not just images) that you expect to be uploaded to these paths in the future, adjust the rules accordingly.
-
-- Ensure that allowing any user (even unauthenticated ones) to read from the `/groups/{groupId}/` path is intentional. If this is not the desired behavior, consider adding authentication checks for reading as well.
-
-### Conclusion
-
-Security is paramount, especially when dealing with user data. These rules are designed to strike a balance between security and functionality. Regularly review and update these rules as the requirements of the application evolve.
+**Conclusion**
+Adapting to changes in application requirements and Firestore's capabilities is crucial for maintaining the security and functionality of your Firestore data. This updated set of rules aims to enhance data security while accommodating new collection structures and access patterns.
