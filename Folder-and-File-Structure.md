@@ -20,6 +20,8 @@ Sample folder and file structure for an Ionic project for a social networking we
           firebase.util.ts
           ...
       /modules
+        /account
+          /pages
         /user
           /pages
             /signin
