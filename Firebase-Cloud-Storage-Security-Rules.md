@@ -1,89 +1,60 @@
-**Firestore Security Rules Update**
-Overview
-This document outlines the updated security rules implemented for our Firestore database. These rules are designed to ensure our data remains secure while still allowing for the necessary flexibility required by our application's features.
+### Overview
 
-New Rules:
+This document outlines the updated security rules implemented for our Firebase Cloud Storage. These rules ensure the security of our data while providing the necessary access required by our application's evolving features.
+
+### New Security Rules
+
 ```plaintext
 rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-
-    // Match the Account collection
-    match /accounts/{accountId} {
-      
-      function isAccountOwner() {
-        return request.auth != null && request.auth.uid == accountId;
-      }
-
-      // Friends-only access
-      function isAcceptedFriend() {
-        return (request.auth != null && exists(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid))
-          && get(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid)).data.type == 'user'
-          && get(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid)).data.status == 'accepted');
-      }
-
-      // Groups-only access
-      function isAcceptedGroup() {
-        return (request.auth != null && exists(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid))
-          && get(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid)).data.type == 'group'
-          && get(/databases/$(database)/documents/accounts/$(accountId)/relatedAccounts/$(request.auth.uid)).data.status == 'accepted');
-      }
-
-      // Public Group access
-      function isPublicGroup() {
-        return (resource.data.privacySetting == 'public' && resource.data.type == 'group');
-      }
-
-      // Public User access
-      function isPublicUser() {
-        return (request.auth != null && resource.data.privacySetting == 'public' && resource.data.type == 'user');
-      }
-
-      // Allow read if the user is accessing their own account
-      allow read: if (isAccountOwner() || isAcceptedFriend() || isAcceptedGroup() || isPublicGroup() || isPublicUser());
-
-      // General write rule (customize as needed)
-      allow create, write: if isAccountOwner();
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Accounts Folder
+    match /accounts/{accountId}/{allPaths=**} {
+      allow read: if request.auth != null; 
+      allow write: if request.auth != null && 
+                    request.auth.uid == accountId && 
+                    request.resource.contentType.matches('image/.*') && 
+                    request.resource.size < 5 * 1024 * 1024; // 5MB
     }
 
-    // Rules for relatedAccount
-    match /accounts/{accountId}/relatedAccounts/{relatedAccountId} {
-      allow create, read, write, delete: if request.auth.uid != null; // Only the user can write to their own data
-    }
-    
-    // Rules for AppFeedback
-    match /feedback/{accountId} {
-      function isAccountOwner() {
-        return request.auth.uid == accountId;
-      }
-
-      allow create: if isAccountOwner();
-      allow read, write: if request.auth.uid != null; // Only logged in users can read and write feedback
-      allow delete: if false;
+    // Feedback Folder
+    match /feedback/{accountId}/{allPaths=**} {
+      allow read: if request.auth != null; 
+      allow write: if request.auth != null && 
+                    request.auth.uid == accountId && 
+                    request.resource.contentType.matches('image/.*') && 
+                    request.resource.size < 5 * 1024 * 1024; // 5MB
     }
   }
 }
 ```
 
-**Rules Breakdown**
-1. **Account Collection**
-    - **Path**: `/accounts/{accountId}`
-    - **Read**: Users can read their own account, accepted friends' and groups' accounts, and public groups and users.
-    - **Write**: Only account owners can create or write to their account.
+### Rules Breakdown
 
-2. **RelatedAccounts Subcollection**
-    - **Path**: `/accounts/{accountId}/relatedAccounts/{relatedAccountId}`
-    - **Read/Write/Delete**: Only the account owner can manage related accounts.
+#### Accounts Folder
+- **Path:** `/accounts/{accountId}/{allPaths=**}`
+- **Read:** Any authenticated user can read data.
+- **Write:**
+  - Users must be authenticated.
+  - Users can only write to their specific folder, determined by their user ID.
+  - Only images can be uploaded.
+  - The maximum allowed size for uploaded images is 5MB.
 
-3. **Feedback Collection**
-    - **Path**: `/feedback/{accountId}`
-    - **Create**: Only the account owner can create feedback.
-    - **Read/Write**: Logged-in users can read and write feedback, but cannot delete.
+#### Feedback Folder
+- **Path:** `/feedback/{accountId}/{allPaths=**}`
+- **Read:** Any authenticated user can read data.
+- **Write:**
+  - Users must be authenticated.
+  - Users can only write to their specific folder.
+  - Only images can be uploaded.
+  - The maximum allowed size for uploaded images is 5MB.
 
-**Recommendations**
-- Utilize the Firestore Console's "Rules Playground" to test your rules for expected behavior.
-- Consider revising the rules for the `feedback` collection to restrict who can write feedback, ensuring it aligns with your application's requirements.
-- Regularly review and update these rules as the application evolves to ensure the balance between security and functionality is maintained.
+### Recommendations
 
-**Conclusion**
-Adapting to changes in application requirements and Firestore's capabilities is crucial for maintaining the security and functionality of your Firestore data. This updated set of rules aims to enhance data security while accommodating new collection structures and access patterns.
+- Test your rules in the Firebase Console's "Rules Playground" to ensure they work as expected.
+- If you anticipate uploading other types of files (not just images) to these paths, adjust the rules accordingly.
+- Regularly review and update these rules as the application's requirements change.
+
+### Conclusion
+
+Security is a top priority, especially when handling user data. The updated rules are designed to balance security with functionality, ensuring a secure yet flexible environment. Regular reviews and updates to these rules are essential as our application evolves.
