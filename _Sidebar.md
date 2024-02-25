@@ -33,3 +33,6 @@
 ## Platform Documents
 - [Privacy Policy](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Privacy-Policy-%E2%80%90-ASCENDynamics-NFP-Collaborative-Nonprofit-Network)
 - [Terms of Use](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Terms-of-Use-%E2%80%90-ASCENDynamics-NFP-Collaborative-Nonprofit-Network-(CNN))
+
+## Email Templates
+- [Password Reset](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Privacy-Policy-%E2%80%90-ASCENDynamics-NFP-Collaborative-Nonprofit-Network)
