@@ -37,3 +37,4 @@
 ## Email Templates
 - [Email Address Verification](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Email-Address-Verification)
 - [Password Reset](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Password-Reset-Email-Template)
+- [Email Address Change](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Email-Address-Change)
