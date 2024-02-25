@@ -38,3 +38,4 @@
 - [Email Address Verification](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Email-Address-Verification)
 - [Password Reset](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Password-Reset-Email-Template)
 - [Email Address Change](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Email-Address-Change)
+- [Multi-factor Enrollment Notification](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Multi%E2%80%90factor-Enrollment-Notification)
