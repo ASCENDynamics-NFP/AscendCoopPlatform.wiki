@@ -35,4 +35,4 @@
 - [Terms of Use](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Terms-of-Use-%E2%80%90-ASCENDynamics-NFP-Collaborative-Nonprofit-Network-(CNN))
 
 ## Email Templates
-- [Password Reset](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Privacy-Policy-%E2%80%90-ASCENDynamics-NFP-Collaborative-Nonprofit-Network)
+- [Password Reset](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Password-Reset-Email-Template)
