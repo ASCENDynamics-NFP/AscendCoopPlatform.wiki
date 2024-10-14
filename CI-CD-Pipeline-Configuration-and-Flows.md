@@ -73,7 +73,7 @@ This documentation provides an in-depth explanation of the Continuous Integratio
      - Set environment variables for development.
      - Generate environment file.
      - Build the project.
-     - Deploy to Firebase Hosting preview channel using `FirebaseExtended/action-hosting-deploy@v1`.
+     - Deploy to Firebase Hosting preview channel using `FirebaseExtended/action-hosting-deploy@v0`.
 
 #### **Key Points**
 
@@ -202,7 +202,7 @@ jobs:
 
       - name: Deploy to Firebase Preview
         id: deploy
-        uses: FirebaseExtended/action-hosting-deploy@v1
+        uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: "${{ secrets.GITHUB_TOKEN }}"
           firebaseServiceAccountKey: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_ASCENDCOOPPLATFORM_DEV }}"
@@ -235,7 +235,7 @@ jobs:
      - Set environment variables for development.
      - Generate environment file.
      - Build the project with `npm run build`.
-     - Deploy to Firebase Hosting live channel using `FirebaseExtended/action-hosting-deploy@v1`.
+     - Deploy to Firebase Hosting live channel using `FirebaseExtended/action-hosting-deploy@v0`.
 
 #### **Key Points**
 
@@ -297,7 +297,7 @@ jobs:
         run: npm run build
 
       - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v1
+        uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: "${{ secrets.GITHUB_TOKEN }}"
           firebaseServiceAccountKey: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_ASCENDCOOPPLATFORM_DEV }}"
@@ -544,7 +544,7 @@ To allow Firebase Authentication to work seamlessly across different environment
 
 - **Firebase Hosting Action:**
 
-  - Use `FirebaseExtended/action-hosting-deploy@v1` for deploying to Firebase Hosting.
+  - Use `FirebaseExtended/action-hosting-deploy@v0` for deploying to Firebase Hosting.
   - The action handles deploying to preview channels and live channels.
 
 - **Authorized Domains Cleanup:**
