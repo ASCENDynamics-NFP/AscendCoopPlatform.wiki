@@ -13,6 +13,7 @@ This documentation provides an in-depth explanation of the Continuous Integratio
    - [Workflow 2: Deploy to Firebase Hosting on Merge](#workflow-2-deploy-to-firebase-hosting-on-merge)
    - [Workflow 3: Deploy to PROD Firebase](#workflow-3-deploy-to-prod-firebase)
 2. [Environment Variables and Secrets](#environment-variables-and-secrets)
+   - [Environment Files and `generate-env.js`](#environment-files-and-generate-envjs)
 3. [Firebase Configuration](#firebase-configuration)
    - [Authorized Domains](#authorized-domains)
 4. [Branching Strategy](#branching-strategy)
@@ -26,7 +27,7 @@ This documentation provides an in-depth explanation of the Continuous Integratio
 
 ### **Workflow 1: CI and PR Deployment**
 
-**File:** `.github/workflows/deploy.yml`
+**File:** `.github/workflows/ci-pr-deployment.yml`
 
 **Purpose:** This workflow is triggered on pull requests targeting the `main` branch. It performs linting, building, testing, and deploys a preview of the application to Firebase Hosting for testing purposes.
 
@@ -437,6 +438,178 @@ These variables are essential for initializing Firebase in the application.
 
 ---
 
+### **Environment Files and `generate-env.js`**
+
+#### **Overview**
+
+The project uses environment variables and environment files to manage configuration settings for different environments (development and production). The `generate-env.js` script is responsible for generating Angular environment files based on the environment variables set in the CI/CD workflows or local development.
+
+#### **Environment Files**
+
+- **Angular Environment Files:**
+
+  - `src/environments/environment.ts`: Used for development builds.
+  - `src/environments/environment.prod.ts`: Used for production builds.
+
+- These files are generated dynamically using the `generate-env.js` script, which reads environment variables and creates the appropriate environment files with the correct configurations.
+
+#### **Environment Variable Files**
+
+- **`.env.*` Files:**
+
+  - **`.env.development`**: Contains environment variables for the development environment.
+  - **`.env.production`**: Contains environment variables for the production environment.
+
+- **Usage in Local Development:**
+
+  - Developers can create these files locally to store environment-specific variables.
+  - These files are usually included in `.gitignore` to prevent sensitive information from being committed to the repository.
+
+#### **`generate-env.js` Script**
+
+The `generate-env.js` script is a custom Node.js script that reads environment variables and generates the Angular environment files (`environment.ts` or `environment.prod.ts`) accordingly.
+
+##### **Script Functionality**
+
+- **Determines the Environment:**
+
+  - Reads the `NODE_ENV` environment variable to determine whether to generate development or production environment files.
+
+- **Reads Environment Variables:**
+
+  - Accesses environment variables set in the CI/CD workflows or local environment.
+  - Variables include Firebase configuration variables and any other necessary configurations.
+
+- **Generates Environment Files:**
+
+  - Creates the appropriate environment file (`environment.ts` or `environment.prod.ts`) in the `src/environments` directory.
+  - Writes the configuration settings into the file in a format that Angular can consume.
+
+##### **Script Example**
+
+```javascript
+// generate-env.js
+
+const fs = require('fs');
+const path = require('path');
+
+// Determine the environment
+const env = process.env.NODE_ENV || 'development';
+
+// Define the path to the environment file
+const targetPath = env === 'production'
+  ? './src/environments/environment.prod.ts'
+  : './src/environments/environment.ts';
+
+// Build the environment file content
+const envConfigFile = `
+export const environment = {
+  production: ${env === 'production'},
+  firebase: {
+    apiKey: '${process.env.FIREBASE_API_KEY}',
+    authDomain: '${process.env.FIREBASE_AUTH_DOMAIN}',
+    projectId: '${process.env.FIREBASE_PROJECT_ID}',
+    storageBucket: '${process.env.FIREBASE_STORAGE_BUCKET}',
+    messagingSenderId: '${process.env.FIREBASE_MESSAGING_SENDER_ID}',
+    appId: '${process.env.FIREBASE_APP_ID}',
+    measurementId: '${process.env.FIREBASE_MEASUREMENT_ID}'
+  }
+};
+`;
+
+// Write the environment file
+fs.writeFile(targetPath, envConfigFile, (err) => {
+  if (err) {
+    console.error(`Error writing environment file: ${err}`);
+  } else {
+    console.log(`Environment file generated at ${targetPath}`);
+  }
+});
+```
+
+##### **How It Works**
+
+1. **Determine the Environment:**
+
+   - The script checks the `NODE_ENV` variable.
+   - If `NODE_ENV` is `'production'`, it targets `environment.prod.ts`.
+   - Otherwise, it targets `environment.ts`.
+
+2. **Build the Configuration Object:**
+
+   - Constructs a string containing the environment configuration.
+   - Includes Firebase configuration variables.
+
+3. **Write to File:**
+
+   - Writes the configuration string to the appropriate environment file.
+   - Logs a message upon successful creation.
+
+##### **Usage in Workflows**
+
+- In the GitHub Actions workflows, the script is executed after setting environment variables:
+
+  ```yaml
+  - name: Generate environment file
+    run: node generate-env.js
+  ```
+
+- Environment variables are set prior to running the script:
+
+  ```yaml
+  - name: Set environment variables
+    run: |
+      echo "CI=true" >> $GITHUB_ENV
+      echo "NODE_ENV=development" >> $GITHUB_ENV
+      echo "FIREBASE_API_KEY=${{ secrets.DEV_FIREBASE_API_KEY }}" >> $GITHUB_ENV
+      # ... other environment variables
+  ```
+
+##### **Usage in Local Development**
+
+- **Setting Environment Variables:**
+
+  - Developers can set environment variables in their local environment or use `.env.*` files.
+
+- **Running the Script:**
+
+  - Manually run the script to generate the environment file:
+
+    ```bash
+    node generate-env.js
+    ```
+
+  - Or include it in npm scripts for convenience:
+
+    ```json
+    "scripts": {
+      "generate-env:dev": "NODE_ENV=development node generate-env.js",
+      "generate-env:prod": "NODE_ENV=production node generate-env.js",
+      "build": "npm run build:dev",
+      "build:dev": "npm run generate-env:dev && ng build",
+      "build:prod": "npm run generate-env:prod && ng build --configuration production",
+      "start": "npm run generate-env:dev && ng serve",
+      "start:prod": "npm run generate-env:prod && ng serve --configuration production",
+      // ... other scripts
+    }
+    ```
+
+- **Example:**
+
+  - To build for development:
+
+    ```bash
+    npm run build
+    ```
+
+  - To build for production:
+
+    ```bash
+    npm run build:prod
+    ```
+
+---
+
 ## **Firebase Configuration**
 
 ### **Authorized Domains**
@@ -488,37 +661,97 @@ To allow Firebase Authentication to work seamlessly across different environment
 
 ### **Scripts**
 
-- **Development Server:**
+- **Start Development Server:**
 
   ```bash
   npm run start
   ```
 
-  - Builds and serves the application in development mode.
+  - Generates the development environment file and starts the Angular development server.
 
-- **Production Build:**
+- **Build for Development:**
+
+  ```bash
+  npm run build
+  ```
+
+  - Generates the development environment file and builds the application.
+
+- **Build for Production:**
 
   ```bash
   npm run build:prod
   ```
 
-  - Builds the application using production configurations.
+  - Generates the production environment file and builds the application with production optimizations.
 
-### **Environment Files**
+- **Generate Environment Files Manually:**
 
-- **generate-env.js**: A script that generates environment files (`environment.ts` or `environment.prod.ts`) based on the `NODE_ENV` variable.
+  - For development:
 
-- **Usage:**
+    ```bash
+    npm run generate-env:dev
+    ```
 
-  ```bash
-  NODE_ENV=development node generate-env.js
-  ```
+  - For production:
 
-  or
+    ```bash
+    npm run generate-env:prod
+    ```
 
-  ```bash
-  NODE_ENV=production node generate-env.js
-  ```
+### **Environment Variable Management**
+
+- **Using `.env.*` Files:**
+
+  - Create `.env.development` and `.env.production` files in the root directory.
+  - Define environment variables in the format:
+
+    ```
+    FIREBASE_API_KEY=your_api_key
+    FIREBASE_AUTH_DOMAIN=your_auth_domain
+    # ... other variables
+    ```
+
+  - These files are typically included in `.gitignore` to prevent committing sensitive data.
+
+- **Loading Variables in `generate-env.js`:**
+
+  - Modify `generate-env.js` to read from the `.env.*` files if needed.
+  - Use packages like `dotenv` to load environment variables from files.
+
+    ```bash
+    npm install dotenv
+    ```
+
+  - Update `generate-env.js`:
+
+    ```javascript
+    // generate-env.js
+
+    const fs = require('fs');
+    const path = require('path');
+    const dotenv = require('dotenv');
+
+    // Determine the environment
+    const env = process.env.NODE_ENV || 'development';
+
+    // Load environment variables from .env.* file
+    dotenv.config({ path: `.env.${env}` });
+
+    // Rest of the script...
+    ```
+
+### **Best Practices**
+
+- **Do Not Commit `.env.*` Files:**
+
+  - Ensure these files are listed in `.gitignore`.
+  - Protect sensitive information.
+
+- **Use Environment Variables Consistently:**
+
+  - Maintain the same variable names across different environments.
+  - This consistency simplifies the `generate-env.js` script and workflows.
 
 ---
 
@@ -552,11 +785,26 @@ To allow Firebase Authentication to work seamlessly across different environment
   - Since wildcard domains are used, there's no need to programmatically add or remove domains.
   - Regular monitoring is still recommended.
 
+- **Consistent Project Naming:**
+
+  - Ensure that project names are consistent across configuration files (e.g., `angular.json`).
+  - Avoid discrepancies to prevent build and deployment issues.
+
+- **Testing and Verification:**
+
+  - Regularly test the workflows to ensure they function as expected.
+  - Verify deployments by accessing the deployed application.
+
+- **Documentation and Comments:**
+
+  - Keep your code and configuration files well-documented.
+  - Add comments where necessary to explain complex configurations.
+
 ---
 
 ## **Conclusion**
 
-The CI/CD pipelines configured for the AscendCoopPlatform project automate the processes of building, testing, and deploying the application across different environments. By leveraging GitHub Actions and Firebase Hosting, the team can ensure consistent and reliable deployments, streamline development workflows, and maintain high code quality through automated testing and linting.
+The CI/CD pipelines configured for the AscendCoopPlatform project automate the processes of building, testing, and deploying the application across different environments. By leveraging GitHub Actions, Firebase Hosting, and environment management strategies, the team can ensure consistent and reliable deployments, streamline development workflows, and maintain high code quality through automated testing and linting.
 
 ---
 
