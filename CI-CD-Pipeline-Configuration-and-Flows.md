@@ -26,7 +26,7 @@ This documentation provides an in-depth explanation of the Continuous Integratio
 
 ### **Workflow 1: CI and PR Deployment**
 
-**File:** `.github/workflows/ci-pr-deployment.yml`
+**File:** `.github/workflows/deploy.yml`
 
 **Purpose:** This workflow is triggered on pull requests targeting the `main` branch. It performs linting, building, testing, and deploys a preview of the application to Firebase Hosting for testing purposes.
 
