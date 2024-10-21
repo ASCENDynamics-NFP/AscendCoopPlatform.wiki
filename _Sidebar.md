@@ -2,6 +2,7 @@
 - [Home](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki)
 
 ## Project Structure
+- [Firebase-Deployment-Overview](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Firebase-Project-Deployment-Overview)
 - [CI/CD Pipeline](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/CI-CD-Pipeline-Configuration-and-Flows)
 - [Folder and File Structure](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Folder-and-File-Structure)
 
