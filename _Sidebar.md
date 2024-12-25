@@ -7,6 +7,7 @@
 - [Folder and File Structure](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Folder-and-File-Structure)
 
 ## Packages and Implementation
+- [Autocomplete and Geolocation Integration](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Autocomplete-and-Geolocation-Integration)
 - [Translation](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Translation)
 
 ## Firebase Backend
