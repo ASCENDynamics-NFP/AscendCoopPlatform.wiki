@@ -4,20 +4,6 @@ This documentation provides an overview of the **Geocoding Backend Logic** imple
 
 ---
 
-## 📑 **Table of Contents**
-1. [[Overview](https://chatgpt.com/c/676ec84d-c370-8006-8b79-2889e932afee?model=gpt-4o#overview)](#overview)  
-2. [[Key Components](https://chatgpt.com/c/676ec84d-c370-8006-8b79-2889e932afee?model=gpt-4o#key-components)](#key-components)  
-3. [Shared Utility: `geocodeAddress`](#shared-utility-geocodeaddress)  
-4. [[Account Update Trigger](https://chatgpt.com/c/676ec84d-c370-8006-8b79-2889e932afee?model=gpt-4o#account-update-trigger)](#account-update-trigger)  
-5. [[Listing Create Trigger](https://chatgpt.com/c/676ec84d-c370-8006-8b79-2889e932afee?model=gpt-4o#listing-create-trigger)](#listing-create-trigger)  
-6. [[Listing Update Trigger](https://chatgpt.com/c/676ec84d-c370-8006-8b79-2889e932afee?model=gpt-4o#listing-update-trigger)](#listing-update-trigger)  
-7. [[Error Handling](https://chatgpt.com/c/676ec84d-c370-8006-8b79-2889e932afee?model=gpt-4o#error-handling)](#error-handling)  
-8. [[Security Considerations](https://chatgpt.com/c/676ec84d-c370-8006-8b79-2889e932afee?model=gpt-4o#security-considerations)](#security-considerations)  
-9. [[Environment Configuration](https://chatgpt.com/c/676ec84d-c370-8006-8b79-2889e932afee?model=gpt-4o#environment-configuration)](#environment-configuration)  
-10. [[Future Improvements](https://chatgpt.com/c/676ec84d-c370-8006-8b79-2889e932afee?model=gpt-4o#future-improvements)](#future-improvements)  
-
----
-
 ## 1️⃣ **Overview**
 
 The **Geocoding Backend Logic** enables Firebase Cloud Functions to automatically **geocode addresses** in `accounts` and `listings` documents. It utilizes the **Google Geocoding API** to translate human-readable addresses into geographical coordinates (latitude & longitude) and store them in Firestore.
