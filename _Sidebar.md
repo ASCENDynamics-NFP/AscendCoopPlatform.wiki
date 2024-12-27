@@ -7,10 +7,10 @@
 - [Folder and File Structure](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Folder-and-File-Structure)
 
 ## Packages and Implementation
-- [Autocomplete and Geolocation Integration](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Autocomplete-and-Geolocation-Integration)
 - [Translation](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Translation)
 
 ## Firebase Backend
+- [Geocoding Logic](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Geocoding-Backend-Logic-Documentation)
 - [Helper Classes](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Helper-Classes)
   - [Feature Specific Helper Classes](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Helper-Classes#feature-specific-helper-classes-in-firebase-cloud-functions)
 - [Trigger Functions: Functionality, Feature, Event Type](https://github.com/ASCENDynamics-NFP/AscendCoopPlatform/wiki/Trigger-Functions:-Functionality,-Feature,-Event-Type)
